@@ -8,12 +8,11 @@ Tag rand_tag(std::vector<Tag>& tags) {
 }
 
 std::vector<Tag> get_tags(struct winsize& w) {
-    Tag t;
     std::vector<Tag> tags;
     unsigned int i = 0;
 
     while (i < TAGS_SIZE) {
-        t = Tag(TAGS[i]);
+        Tag t = Tag(&TAGS[i]);
         if (t.fit_width(w.ws_col)) {
             tags.push_back(t);
         }

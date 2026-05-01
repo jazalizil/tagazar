@@ -13,12 +13,11 @@
 class Tag
 {
     private:
-        std::string value;
+        const std::string value;
         int width;
         int color;
     public:
-        Tag();
-        Tag(std::string v);
+        Tag(const std::string *v);
         friend std::ostream& operator<<(std::ostream& os, const Tag& t);
         bool fit_width(int width);
 };

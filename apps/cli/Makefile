@@ -12,27 +12,22 @@ NOM		=	$(basename $(notdir $(SRC)))
 
 OBJ		=	$(addprefix objects/, $(addsuffix .o, $(NOM)))
 
+
 ifeq ($(DEBUG), 1)
   CXXFLAGS	+=	-W -Wall -Wextra -pedantic -ansi
 endif
 
 CXXFLAGS	+=	-Iincludes/
 
-all		:	link obj $(NAME)
+all		:	tags obj $(NAME)
 
 obj		:
 			mkdir objects
 
-crawler:
-			@cd crawler; \
-			read -p "Set word:[Tag] " WORD; \
-			echo $$WORD; \
-			pwd; \
-			scrapy crawl Tag -a word=$$WORD; \
-			cd ..;
-
-link: 
-			@ln -sn ../crawler/tags.h includes/tags.h
+tags	:
+			@$(RM) includes/tags.h 2> /dev/null
+			@./create-tags.sh
+			@ln -sn ../node_modules/tags/dist/tags.h ./includes/tags.h
 
 
 $(NAME)	:	$(OBJ)
@@ -41,12 +36,7 @@ $(NAME)	:	$(OBJ)
 objects/%.o	:	sources/%$(EXTENSION)
 			$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c -o $@ $<
 
-install-python:
-			@pyenv install -s
-			@pip install -r requirements.txt
-			@playwright install
-
-install	:	install-python crawler all
+install	:	re
 			@sudo install -v -m 755 $(NAME) /usr/local/bin
 
 clean	:
@@ -57,4 +47,4 @@ fclean	:	clean
 
 re		:	fclean all
 
-.PHONY	:	all clean fclean re obj link crawler install-python
+.PHONY	:	all clean fclean re obj tags

@@ -1,0 +1,11 @@
+{
+  "name": "tagazar-cli",
+  "scripts": {
+    "build": "make re",
+    "clean": "make fclean",
+    "sys-install": "make install"
+  },
+  "dependencies": {
+    "tags": "workspace:*"
+  }
+}

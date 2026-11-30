@@ -23,11 +23,10 @@ std::vector<Tag> get_tags(struct winsize& w) {
 
 int main() {
     struct winsize w;
-    std::vector<Tag> tags;
 
     srand (time(0));
     ioctl(STDOUT_FILENO, TIOCGWINSZ, &w);
-    tags = get_tags(w);
-    std::cout << rand_tag(tags) << std::endl;
+    std::vector<Tag> available = get_tags(w);
+    std::cout << rand_tag(available) << std::endl;
     return 0;
 }

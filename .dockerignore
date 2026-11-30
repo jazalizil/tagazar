@@ -1,0 +1,12 @@
+.git
+.idea
+node_modules
+**/node_modules
+**/dist
+**/objects
+apps/cli/includes/tags.h
+apps/cli/tagazar
+objects
+tagazar
+crawler
+yarn.lock
